@@ -1,12 +1,14 @@
 GIE_VERSION = "v1.6.2"
 CILIUM_VERSION = "1.21.0-pre.4"
 METALLB_VERSION = "0.16.2"
+KURED_VERSION = "1.23.0"
 
 .PHONY: cluster
 cluster:
 	@tofu apply -auto-approve
 	@mkdir -p ~/.kube
 	@mv --interactive admin.conf ~/.kube/config || true
+	kubectl apply -f ./manifests/kured-$(KURED_VERSION)-combined.yaml
 
 .PHONY: cni
 cni: cluster
