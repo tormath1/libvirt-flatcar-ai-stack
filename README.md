@@ -2,22 +2,33 @@
 
 This repository is for demo purposes: DO NOT USE THIS IN PRODUCTION.
 
-The idea is to show how to run an AI stack with CNCF components only behind the same endpoint:
-```
-$ curl --silent http://192.168.122.200/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -H "X-Gateway-Model-Name: llama-3.2-1b-instruct" \
-  -d '{"model": "llama-3.2-1b-instruct", "messages": [{"role": "user", "content": "Hello"}]}' | jq '.choices | .[0].message.content'
-"Hello! How can I assist you today?"
+The idea is to show how to run an AI stack with CNCF components only behind the same endpoint. Here's an example with Pi:
+![pi](./pics/pi.png)
 
-$ curl --silent http://192.168.122.200/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -H "X-Gateway-Model-Name: gemma-2-2b-instruct" \
-  -d '{"model": "gemma-2-2b-instruct", "messages": [{"role": "user", "content": "Hello"}]}' | jq '.choices | .[0].message.content'
-"Hello! 👋  How can I help you today? 😊  \n"
+Using the following configuration:
+```json
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "kaito-gemma": {
+      "baseUrl": "http://192.168.122.200/v1",
+      "api": "openai-completions",
+      "apiKey": "unused",
+      "headers": { "X-Gateway-Model-Name": "gemma-2-2b-instruct" },
+      "compat": { "supportsDeveloperRole": false },
+      "models": [{ "id": "gemma-2-2b-instruct", "contextWindow": 8192 }]
+    },
+    "kaito-llama": {
+      "baseUrl": "http://192.168.122.200/v1",
+      "api": "openai-completions",
+      "apiKey": "unused",
+      "headers": { "X-Gateway-Model-Name": "llama-3.2-1b-instruct" },
+      "compat": { "supportsDeveloperRole": false },
+      "models": [{ "id": "llama-3.2-1b-instruct", "contextWindow": 8192 }]
+    }
+  }
+}
 ```
-
-![chat](./pics/chat.png)
 
 ## How to use it
 
