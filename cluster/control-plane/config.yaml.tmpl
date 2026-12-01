@@ -39,6 +39,8 @@ systemd:
         Requires=containerd.service
         ConditionPathExists=!/etc/kubernetes/kubelet.conf
         [Service]
+        Restart=on-failure
+        RestartSec=5s
         ExecStartPre=/usr/bin/kubeadm init --apiserver-bind-port 6443
         ExecStartPre=/usr/bin/cp /etc/kubernetes/admin.conf /var/www
         ExecStart=/usr/bin/chmod a+r /var/www/admin.conf
