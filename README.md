@@ -2,7 +2,7 @@
 
 This repository is for demo purposes: DO NOT USE THIS IN PRODUCTION.
 
-The idea is to show how to run a local AI stack with CNCF components only:
+The idea is to show how to run an AI stack with CNCF components only behind the same endpoint:
 ```
 $ curl --silent http://192.168.122.200/v1/chat/completions \
   -H "Content-Type: application/json" \
