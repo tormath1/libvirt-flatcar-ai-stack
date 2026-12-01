@@ -73,6 +73,8 @@ ai-manager: inference
 
 .PHONY: models
 models: ai-manager
+	kubectl wait --for=create InferenceProviderConfig/kaito
+	kubectl wait --for=jsonpath='{.status.ready}'=true InferenceProviderConfig/kaito
 	kubectl apply -f ./manifests/model-llama.yaml
 	kubectl apply -f ./manifests/model-gemma.yaml
 	kubectl get modeldeployments -n kaito-workspace
@@ -81,6 +83,7 @@ models: ai-manager
 ai-manager-dashboard:
 	# Install dashboard UI (optional)
 	kubectl apply -f ./manifests/manager-dashboard.yaml
+	kubectl wait --for=jsonpath='{.status.readyReplicas}'=1 deployment/airunway -n airunway-system
 	# TODO: Expose this via Gateway API
 	kubectl port-forward -n airunway-system svc/airunway 3001:80
 
