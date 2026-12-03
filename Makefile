@@ -73,8 +73,8 @@ ai-manager: inference
 
 .PHONY: models
 models: ai-manager
-	kubectl wait --for=create InferenceProviderConfig/kaito
-	kubectl wait --for=jsonpath='{.status.ready}'=true InferenceProviderConfig/kaito
+	kubectl wait --timeout=900s --for=create InferenceProviderConfig/kaito
+	kubectl wait --timeout=900s --for=jsonpath='{.status.ready}'=true InferenceProviderConfig/kaito
 	kubectl apply -f ./manifests/model-llama.yaml
 	kubectl apply -f ./manifests/model-gemma.yaml
 	kubectl get modeldeployments -n kaito-workspace
